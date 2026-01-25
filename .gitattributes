@@ -1,0 +1,10 @@
+# Set default language for GitHub language statistics
+*.py linguist-detectable=true
+*.html linguist-detectable=false
+*.md linguist-detectable=false
+*.json linguist-detectable=false
+*.png linguist-detectable=false
+*.csv linguist-detectable=false
+
+# Mark Python files as the main language
+*.py linguist-language=Python
