@@ -94,12 +94,6 @@ Place the {object} onto the {target}.
 
 Object와 Target의 색상/형태 분포를 비교합니다. Target은 block/cube 계열이 더 많아 affordance prior의 효과를 검증하기에 적합한 데이터셋 구성을 보여줍니다.
 
-#### Objects per Scene
-
-![Objects per Scene Distribution](experiments/report/dataset_objects_per_scene.png)
-
-Scene별 객체 수 분포입니다. 모든 scene이 동일한 수의 객체를 포함하여 공정한 비교가 가능합니다.
-
 ### Dataset Analysis: Why This Dataset is Suitable
 
 #### Affordance Distribution Analysis
@@ -112,19 +106,9 @@ Target 객체의 affordance 분포를 분석합니다. 실험에서 사용하는
 - Target 객체 중 block/cube 계열이 많아 affordance prior가 효과적으로 작동
 - 다양한 affordance 레벨의 Target이 포함되어 prior의 효과를 정량적으로 평가 가능
 
-#### Scene Difficulty Analysis
-
-![Dataset Scene Difficulty](experiments/report/dataset_scene_difficulty.png)
-
-실험 결과를 기반으로 scene별 난이도를 분석합니다. 실험 6 (baseline)과 실험 9 (affordance prior 적용)의 결과를 비교하여, 어떤 scene에서 affordance prior가 가장 효과적인지 확인할 수 있습니다.
-
-**핵심 인사이트:**
-- Affordance prior가 적용된 실험 9에서 많은 scene이 개선됨
-- 데이터셋이 실험 설계(affordance prior 검증)에 적합함을 실증적으로 확인
-
 > **데이터셋 분석 스크립트**: 
 > - `python scripts/analyze_dataset.py` - 기본 통계 및 시각화
-> - `python scripts/analyze_dataset_advanced.py` - 고급 분석 (affordance, 난이도)
+> - `python scripts/analyze_dataset_advanced.py` - 고급 분석 (affordance 분포)
 > - `python scripts/create_dataset_grid.py` - 데이터셋 grid 이미지 생성
 
 ---
