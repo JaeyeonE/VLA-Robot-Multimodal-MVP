@@ -1,0 +1,239 @@
+{
+  "report_number": 9,
+  "timestamp": "20260125_003402",
+  "created_at": "2026-01-25T00:34:02.636623",
+  "metrics": {
+    "object_selection_accuracy": 0.4666666666666667,
+    "target_grounding_accuracy": 0.6666666666666666,
+    "instruction_success_rate": 0.4,
+    "total_samples": 15,
+    "object_correct": 7,
+    "target_correct": 10,
+    "both_correct": 6
+  },
+  "summary": {
+    "total_samples": 15,
+    "object_selection_accuracy": 0.4666666666666667,
+    "target_grounding_accuracy": 0.6666666666666666,
+    "instruction_success_rate": 0.4
+  },
+  "detailed_results": [
+    {
+      "scene_id": "scene_001",
+      "instruction": "Place the red cube onto the blue cylinder.",
+      "gt_object": "red cube",
+      "pred_object": "red cube",
+      "gt_target": "blue cylinder",
+      "pred_target": "blue cylinder",
+      "success": true,
+      "clip_scores": {
+        "red cube": 0.2609600186347961,
+        "blue cylinder": 0.24863876700401305,
+        "green sphere": 0.25412827879190447
+      }
+    },
+    {
+      "scene_id": "scene_002",
+      "instruction": "Place the orange sphere onto the yellow cube.",
+      "gt_object": "orange sphere",
+      "pred_object": "yellow cube",
+      "gt_target": "yellow cube",
+      "pred_target": "blue block",
+      "success": false,
+      "clip_scores": {
+        "yellow cube": 0.263406366109848,
+        "purple cylinder": 0.24714980721473695,
+        "orange sphere": 0.25506204068660737,
+        "blue block": 0.2472996935248375
+      }
+    },
+    {
+      "scene_id": "scene_003",
+      "instruction": "Place the pink cube onto the green block.",
+      "gt_object": "pink cube",
+      "pred_object": "pink cube",
+      "gt_target": "green block",
+      "pred_target": "green block",
+      "success": true,
+      "clip_scores": {
+        "pink cube": 0.2712865352630615,
+        "gray cylinder": 0.26301156878471377,
+        "green block": 0.2550083488225937
+      }
+    },
+    {
+      "scene_id": "scene_004",
+      "instruction": "Place the blue cube onto the yellow cylinder.",
+      "gt_object": "blue cube",
+      "pred_object": "yellow cylinder",
+      "gt_target": "yellow cylinder",
+      "pred_target": "purple block",
+      "success": false,
+      "clip_scores": {
+        "red sphere": 0.25832841396331785,
+        "blue cube": 0.2428390711545944,
+        "yellow cylinder": 0.26859032511711123,
+        "purple block": 0.24669840186834335
+      }
+    },
+    {
+      "scene_id": "scene_005",
+      "instruction": "Place the white sphere onto the green cylinder.",
+      "gt_object": "white sphere",
+      "pred_object": "orange cube",
+      "gt_target": "green cylinder",
+      "pred_target": "green cylinder",
+      "success": false,
+      "clip_scores": {
+        "orange cube": 0.2678315967321396,
+        "green cylinder": 0.2443104639649391,
+        "white sphere": 0.263794606924057
+      }
+    },
+    {
+      "scene_id": "scene_006",
+      "instruction": "Place the blue sphere onto the yellow block.",
+      "gt_object": "blue sphere",
+      "pred_object": "red cylinder",
+      "gt_target": "yellow block",
+      "pred_target": "yellow block",
+      "success": false,
+      "clip_scores": {
+        "black cube": 0.24295609444379807,
+        "red cylinder": 0.25884810388088225,
+        "blue sphere": 0.2385893702507019,
+        "yellow block": 0.2522060126066208
+      }
+    },
+    {
+      "scene_id": "scene_007",
+      "instruction": "Place the green cube onto the orange cylinder.",
+      "gt_object": "green cube",
+      "pred_object": "orange cylinder",
+      "gt_target": "orange cylinder",
+      "pred_target": "green cube",
+      "success": false,
+      "clip_scores": {
+        "green cube": 0.2608038574457169,
+        "orange cylinder": 0.27187531590461733,
+        "purple sphere": 0.2520896509289742
+      }
+    },
+    {
+      "scene_id": "scene_008",
+      "instruction": "Place the gray sphere onto the red block.",
+      "gt_object": "gray sphere",
+      "pred_object": "gray sphere",
+      "gt_target": "red block",
+      "pred_target": "red block",
+      "success": true,
+      "clip_scores": {
+        "blue cube": 0.23156242519617082,
+        "pink cylinder": 0.22742179185152053,
+        "gray sphere": 0.24250166714191437,
+        "red block": 0.22618145048618316
+      }
+    },
+    {
+      "scene_id": "scene_009",
+      "instruction": "Place the yellow sphere onto the blue cylinder.",
+      "gt_object": "yellow sphere",
+      "pred_object": "yellow sphere",
+      "gt_target": "blue cylinder",
+      "pred_target": "green block",
+      "success": false,
+      "clip_scores": {
+        "yellow sphere": 0.2621588557958603,
+        "blue cylinder": 0.2549940675497055,
+        "green block": 0.24980681985616685
+      }
+    },
+    {
+      "scene_id": "scene_010",
+      "instruction": "Place the purple cube onto the orange block.",
+      "gt_object": "purple cube",
+      "pred_object": "white cylinder",
+      "gt_target": "orange block",
+      "pred_target": "orange block",
+      "success": false,
+      "clip_scores": {
+        "purple cube": 0.22807320803403855,
+        "orange block": 0.24344996213912964,
+        "white cylinder": 0.25308980941772463,
+        "red sphere": 0.24016741812229156
+      }
+    },
+    {
+      "scene_id": "scene_011",
+      "instruction": "Place the pink cube onto the blue block.",
+      "gt_object": "pink cube",
+      "pred_object": "pink cube",
+      "gt_target": "blue block",
+      "pred_target": "blue block",
+      "success": true,
+      "clip_scores": {
+        "blue block": 0.2442836195230484,
+        "green sphere": 0.2571144014596939,
+        "pink cube": 0.2588099628686905
+      }
+    },
+    {
+      "scene_id": "scene_012",
+      "instruction": "Place the gray cube onto the yellow block.",
+      "gt_object": "gray cube",
+      "pred_object": "orange sphere",
+      "gt_target": "yellow block",
+      "pred_target": "yellow block",
+      "success": false,
+      "clip_scores": {
+        "gray cube": 0.2589720368385315,
+        "yellow block": 0.25326416790485384,
+        "orange sphere": 0.26267752051353455,
+        "blue cylinder": 0.24930016249418258
+      }
+    },
+    {
+      "scene_id": "scene_013",
+      "instruction": "Place the white cube onto the red block.",
+      "gt_object": "white cube",
+      "pred_object": "red block",
+      "gt_target": "red block",
+      "pred_target": "white cube",
+      "success": false,
+      "clip_scores": {
+        "red block": 0.24899065047502517,
+        "white cube": 0.24118856638669967,
+        "green cylinder": 0.24559745490550994
+      }
+    },
+    {
+      "scene_id": "scene_014",
+      "instruction": "Place the yellow cube onto the purple block.",
+      "gt_object": "yellow cube",
+      "pred_object": "yellow cube",
+      "gt_target": "purple block",
+      "pred_target": "purple block",
+      "success": true,
+      "clip_scores": {
+        "blue sphere": 0.21503553539514542,
+        "purple block": 0.21724357903003694,
+        "yellow cube": 0.21862779259681703,
+        "green cylinder": 0.21169858425855637
+      }
+    },
+    {
+      "scene_id": "scene_015",
+      "instruction": "Place the pink sphere onto the orange block.",
+      "gt_object": "pink sphere",
+      "pred_object": "pink sphere",
+      "gt_target": "orange block",
+      "pred_target": "orange block",
+      "success": true,
+      "clip_scores": {
+        "orange block": 0.24268856644630432,
+        "gray cylinder": 0.25082709789276125,
+        "pink sphere": 0.2585400968790054
+      }
+    }
+  ]
+}
