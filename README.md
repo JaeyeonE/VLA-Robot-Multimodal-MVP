@@ -1,9 +1,26 @@
-# 🤖 VLA Grounding MVP: CLIP based Spatial Reasoning (Experiments 6-10)
+# VLA Grounding MVP: CLIP based Spatial Reasoning (Experiments 6-10)
 **Vision–Language–Action 로봇 시스템을 위한 Grounding 실험 (Zero-shot, CLIP 기반)**
 
 ---
 
-## 🔍 Project Overview
+## 목차
+
+1. [Project Overview](#1-project-overview)
+2. [Key Objectives](#2-key-objectives)
+3. [Task Definition](#3-task-definition)
+4. [Dataset](#4-dataset)
+5. [Model & Baseline](#5-model--baseline)
+6. [Experimental Approach: Step-wise Evolution (Experiments 6-10)](#6-experimental-approach-step-wise-evolution-experiments-6-10)
+7. [Performance Benchmark](#7-performance-benchmark)
+8. [Failure Analysis: Why It Still Fails](#8-failure-analysis-why-it-still-fails)
+9. [Limitations](#9-limitations)
+10. [Key Takeaways](#10-key-takeaways)
+11. [Future Work](#11-future-work)
+12. [Project Scope](#12-project-scope)
+
+---
+
+## 1. Project Overview
 
 본 프로젝트는 로봇 조작 명령  
 **"Place the {Object} onto the {Target}"**  
@@ -16,13 +33,13 @@ Object–Target 역할 분리 및 시각적 관계(Relational Grounding)를
 를 실험적으로 분석한 **Vision–Language Grounding MVP**이다.
 
 본 실험은 VLA 파이프라인 중  
-👉 **Vision–Language Grounding 단계에만 집중**하며,  
-👉 Prompt Engineering + Heuristic Score Fusion을 통해  
-👉 CLIP의 구조적 한계를 어디까지 보완할 수 있는지 검증한다.
+**Vision–Language Grounding 단계에만 집중**하며,  
+**Prompt Engineering + Heuristic Score Fusion**을 통해  
+**CLIP의 구조적 한계를 어디까지 보완할 수 있는지 검증**한다.
 
 ---
 
-## 🎯 Key Objectives
+## 2. Key Objectives
 
 - **Semantic Grounding**  
   - CLIP의 global image–text embedding을 활용한 object 인식 정확도 평가
@@ -37,7 +54,7 @@ Object–Target 역할 분리 및 시각적 관계(Relational Grounding)를
 
 ---
 
-## 🧩 Task Definition
+## 3. Task Definition
 
 ### Instruction Format
 
@@ -57,16 +74,16 @@ Place the {object} onto the {target}.
 
 ---
 
-## 🗂 Dataset
+## 4. Dataset
 
-### Dataset Overview
+### 4.1 Dataset Overview
 
 데이터셋은 총 **15개의 Gemini로 생성한 이미지들**로 구성되어 있으며, 각 이미지들에는 3, 4개의 오브젝트가 있습니다.
 
 ![Dataset Grid](experiments/report/dataset/dataset_grid.jpg)
 
 
-### Dataset Structure
+### 4.2 Dataset Structure
 
 각 scene 구성:
 - `image.png` - Scene 이미지
@@ -77,9 +94,9 @@ Place the {object} onto the {target}.
 
 > 모든 실험은 fine-tuning 없이 **zero-shot**으로 수행됨
 
-### Dataset Statistics
+### 4.3 Dataset Statistics
 
-#### Color and Shape Distribution
+#### 4.3.1 Color and Shape Distribution
 
 ![Dataset Color Distribution](experiments/report/dataset/dataset_color_distribution.png)
 
@@ -87,15 +104,15 @@ Place the {object} onto the {target}.
 
 데이터셋의 색상과 형태 분포를 보여줍니다. CLIP 모델의 일반화 능력을 평가하기 위해 다양한 색상과 형태 조합으로 구성하였습니다.
 
-#### Object vs Target Distribution
+#### 4.3.2 Object vs Target Distribution
 
 ![Object vs Target Comparison](experiments/report/dataset/dataset_object_target_comparison.png)
 
 Object와 Target의 색상/형태 분포를 비교합니다. Target은 block/cube 계열이 더 많아 affordance prior의 효과를 검증하기 적합하도록 구성했습니다.
 
-### Dataset Analysis: Why This Dataset is Suitable
+### 4.4 Dataset Analysis: Why This Dataset is Suitable
 
-#### Affordance Distribution Analysis
+#### 4.4.1 Affordance Distribution Analysis
 
 ![Dataset Affordance Analysis](experiments/report/dataset/dataset_affordance_analysis.png)
 
@@ -108,28 +125,28 @@ Object와 Target의 색상/형태 분포를 비교합니다. Target은 block/cub
 
 ---
 
-## 🛠 Model & Baseline
+## 5. Model & Baseline
 
-### Model
+### 5.1 Model
 - **CLIP (ViT-B/32)**
 
-### Baseline Logic
+### 5.2 Baseline Logic
 1. Scene 이미지 ↔ 객체 후보 텍스트 간 CLIP similarity 계산
 2. similarity score 최대값 기준 object / target 선택
 3. annotation과 비교하여 성공 여부 판단
 
 ---
 
-## 🔄 Experimental Approach: Step-wise Evolution (Experiments 6-10)
+## 6. Experimental Approach: Step-wise Evolution (Experiments 6-10)
 
 CLIP의 **Global Embedding 기반 공간 정보 손실(Spatial Information Loss)**을  
 heuristic으로 보완하기 위해 다음 전략들을 단계적으로 적용함
 
 ---
 
-### Phase 1. Global vs Region Baseline
+### 6.1 Phase 1. Global vs Region Baseline
 
-#### Experiment #6: Global Baseline
+#### 6.1.1 Experiment #6: Global Baseline
 - Global image embedding만 사용
 - Role-aware prompt 미사용
 - Decomposed matching 미사용
@@ -141,7 +158,7 @@ heuristic으로 보완하기 위해 다음 전략들을 단계적으로 적용�
 
 ---
 
-#### Experiment #7: Region Baseline
+#### 6.1.2 Experiment #7: Region Baseline
 - Bounding box 기반 region crop 사용
 - Global embedding 대신 객체 영역만 crop하여 CLIP 계산
 - Role-aware prompt 미사용
@@ -154,9 +171,9 @@ heuristic으로 보완하기 위해 다음 전략들을 단계적으로 적용�
 
 ---
 
-### Phase 2. Feature Decomposition & Role-aware Prompting
+### 6.2 Phase 2. Feature Decomposition & Role-aware Prompting
 
-#### Experiment #8: Hybrid + Decomposed + Role-aware
+#### 6.2.1 Experiment #8: Hybrid + Decomposed + Role-aware
 - Hybrid matching method 사용
 - Color–Shape 분해 매칭 적용
 - Role-aware prompt 사용
@@ -170,9 +187,9 @@ heuristic으로 보완하기 위해 다음 전략들을 단계적으로 적용�
 
 ---
 
-### Phase 3. Affordance Prior Integration
+### 6.3 Phase 3. Affordance Prior Integration
 
-#### Experiment #9: Hybrid + Decomposed + Role-aware + Target Prior
+#### 6.3.1 Experiment #9: Hybrid + Decomposed + Role-aware + Target Prior
 - Experiment #8 설정 + Target affordance prior 추가
 - 형태 기반 적치 가능성에 따라 target score 가중치 부여
 
@@ -187,7 +204,7 @@ block > cube > cylinder > sphere
 
 ---
 
-#### Experiment #10: Full Configuration (Region + All Features)
+#### 6.3.2 Experiment #10: Full Configuration (Region + All Features)
 - Experiment #9 설정 + Region crop 추가
 - 모든 최적화 기법 통합
 
@@ -197,14 +214,14 @@ block > cube > cylinder > sphere
 
 ---
 
-## 📊 Performance Benchmark
+## 7. Performance Benchmark
 
-### Experimental Setup
+### 7.1 Experimental Setup
 - 동일한 **15개 scene**
 - Zero-shot CLIP (ViT-B/32)
 - Exclusion-based matching 공통 적용
 
-### Quantitative Results
+### 7.2 Quantitative Results
 
 ![Experiment Performance Comparison](experiments/report/experiments/experiments_6_10_comparison.png)
 
@@ -220,7 +237,7 @@ block > cube > cylinder > sphere
 
 ---
 
-### Experiment Progress Trend
+### 7.3 Experiment Progress Trend
 
 ![Experiment Progress Trend](experiments/report/experiments/experiments_6_10_progress_trend.png)
 
@@ -228,7 +245,7 @@ block > cube > cylinder > sphere
 
 ---
 
-### Key Observation
+### 7.4 Key Observation
 
 - **Global → Region Baseline (#6 → #7)**  
   - Region crop을 사용하면 Object Acc.는 상승 (26.7% → 46.7%)하지만,  
@@ -253,7 +270,7 @@ block > cube > cylinder > sphere
 
 ---
 
-### Scene-wise Performance Analysis
+### 7.5 Scene-wise Performance Analysis
 
 ![Scene-wise Success Rate Heatmap](experiments/report/experiments/experiments_6_10_scene_heatmap.png)
 
@@ -261,7 +278,7 @@ block > cube > cylinder > sphere
 
 ---
 
-### Object vs Target Accuracy Relationship
+### 7.6 Object vs Target Accuracy Relationship
 
 ![Object vs Target Accuracy Scatter](experiments/report/experiments/experiments_6_10_scatter.png)
 
@@ -269,30 +286,30 @@ Object Selection Accuracy와 Target Grounding Accuracy의 관계를 보여주는
 
 ---
 
-## 🔍 Failure Analysis: Why It Still Fails
+## 8. Failure Analysis: Why It Still Fails
 
 위의 시각화를 통해 확인할 수 있듯이, 실험 10에서도 Target Grounding은 80%까지 개선되었지만, 최종 Instruction Success는 40%에서 정체되어 있습니다. 이는 Object Selection Accuracy가 46.7%에서 개선되지 않았기 때문입니다.
 
-### 1. Spatial Relation Blindness
+### 8.1 Spatial Relation Blindness
 - CLIP은 **객체 존재 여부**에는 민감하지만  
   "A 위에 B"와 같은 **관계적·공간적 구조**는 명시적으로 인코딩하지 못함
 
-### 2. Attribute Confusion
+### 8.2 Attribute Confusion
 - 유사한 색상 객체 다수 존재 시  
   shape 정보보다 color feature에 과도하게 의존하는 경향
 
-### 3. Object Selection Bottleneck
+### 8.3 Object Selection Bottleneck
 - Target Grounding은 80.0%까지 개선되었지만,  
   Object Selection Accuracy는 46.7%에서 정체
 - Object 인식 실패가 전체 Instruction Success를 제한하는 주요 원인
 
-### 4. Heuristic Overfitting
+### 8.4 Heuristic Overfitting
 - Affordance prior가 block 계열에 편향될 경우  
   예외적 장면(cylinder 위 적치 등)에서 오판 발생
 
 ---
 
-## ⚠️ Limitations
+## 9. Limitations
 
 - **Global Embedding 한계**
   - Object–Target 관계
@@ -308,11 +325,11 @@ Object Selection Accuracy와 Target Grounding Accuracy의 관계를 보여주는
 
 ---
 
-## 🧠 Key Takeaways
+## 10. Key Takeaways
 
 - CLIP 기반 zero-shot grounding은  
-  👉 *Object 인식*은 제한적으로 가능 (46.7%)  
-  👉 *Target grounding*은 강한 구조적 제약이 존재하지만,  
+  *Object 인식*은 제한적으로 가능 (46.7%)  
+  *Target grounding*은 강한 구조적 제약이 존재하지만,  
      Region crop + Affordance prior 조합으로 80.0%까지 개선 가능
 - Prompt + heuristic은 **성능을 올릴 수는 있지만 문제를 해결하지는 못함**
 - **Region-level CLIP과 Affordance Prior의 결합**이 Target Grounding에 가장 효과적
@@ -320,9 +337,8 @@ Object Selection Accuracy와 Target Grounding Accuracy의 관계를 보여주는
 
 ---
 
-## 🚀 Future Work
+## 11. Future Work
 
-- [ ] **Object Selection 개선**: Region crop 외 추가 기법으로 Object 인식 정확도 향상
 - [ ] **Region-level Grounding**: Bounding box / mask 기반 CLIP alignment 고도화
 - [ ] **Advanced VLMs**: BLIP, LLaVA 기반 instruction reasoning
 - [ ] **Scene Graph Modeling**: Object–Relation–Target 구조 명시화
@@ -330,7 +346,7 @@ Object Selection Accuracy와 Target Grounding Accuracy의 관계를 보여주는
 
 ---
 
-## 📌 Project Scope
+## 12. Project Scope
 
 본 프로젝트는  
 **End-to-End VLA 시스템 구현이 아닌**
