@@ -61,11 +61,10 @@ Place the {object} onto the {target}.
 
 ### Dataset Overview
 
-데이터셋은 총 **15개의 synthetic scene**으로 구성되어 있으며, 각 scene은 평균 **3개의 객체**를 포함합니다. 모든 scene은 동일한 수의 객체를 포함하여 공정한 비교가 가능합니다.
+데이터셋은 총 **15개의 Gemini로 생성한 이미지들**로 구성되어 있으며, 각 이미지들에는 3, 4개의 오브젝트가 있습니다.
 
-![Dataset Grid](experiments/report/dataset_grid.jpg)
+![Dataset Grid](experiments/report/dataset/dataset_grid.jpg)
 
-위 이미지는 데이터셋의 모든 scene을 한눈에 보여줍니다. 각 scene은 다양한 색상과 형태의 객체 조합으로 구성되어 있어 CLIP 모델의 일반화 능력을 평가하기에 적합합니다.
 
 ### Dataset Structure
 
@@ -82,34 +81,30 @@ Place the {object} onto the {target}.
 
 #### Color and Shape Distribution
 
-![Dataset Color Distribution](experiments/report/dataset_color_distribution.png)
+![Dataset Color Distribution](experiments/report/dataset/dataset_color_distribution.png)
 
-![Dataset Shape Distribution](experiments/report/dataset_shape_distribution.png)
+![Dataset Shape Distribution](experiments/report/dataset/dataset_shape_distribution.png)
 
-데이터셋의 색상과 형태 분포를 보여줍니다. 다양한 색상과 형태 조합으로 구성되어 있어 CLIP 모델의 일반화 능력을 평가하기에 적합합니다.
+데이터셋의 색상과 형태 분포를 보여줍니다. CLIP 모델의 일반화 능력을 평가하기 위해 다양한 색상과 형태 조합으로 구성하였습니다.
 
 #### Object vs Target Distribution
 
-![Object vs Target Comparison](experiments/report/dataset_object_target_comparison.png)
+![Object vs Target Comparison](experiments/report/dataset/dataset_object_target_comparison.png)
 
-Object와 Target의 색상/형태 분포를 비교합니다. Target은 block/cube 계열이 더 많아 affordance prior의 효과를 검증하기에 적합한 데이터셋 구성을 보여줍니다.
+Object와 Target의 색상/형태 분포를 비교합니다. Target은 block/cube 계열이 더 많아 affordance prior의 효과를 검증하기 적합하도록 구성했습니다.
 
 ### Dataset Analysis: Why This Dataset is Suitable
 
 #### Affordance Distribution Analysis
 
-![Dataset Affordance Analysis](experiments/report/dataset_affordance_analysis.png)
+![Dataset Affordance Analysis](experiments/report/dataset/dataset_affordance_analysis.png)
 
-Target 객체의 affordance 분포를 분석합니다. 실험에서 사용하는 affordance prior (block > cube > cylinder > sphere)와 데이터셋의 Target 분포가 일치하여, affordance prior의 효과를 명확하게 검증할 수 있습니다.
+그래프를 보면 Target(놓을 대상) 객체들 중 block과 cube가 많고, 실험에서 사용한 우선순위(block > cube > cylinder > sphere)와 실제 데이터셋의 분포가 비슷하도록 구성했습니다.
+-> 실험에서 affordance prior(우선순위)를 적용했을 때 성능이 얼마나 좋아지는지 데이터셋을 통해 알 수 있습니다.
 
 **핵심 인사이트:**
 - Target 객체 중 block/cube 계열이 많아 affordance prior가 효과적으로 작동
 - 다양한 affordance 레벨의 Target이 포함되어 prior의 효과를 정량적으로 평가 가능
-
-> **데이터셋 분석 스크립트**: 
-> - `python scripts/analyze_dataset.py` - 기본 통계 및 시각화
-> - `python scripts/analyze_dataset_advanced.py` - 고급 분석 (affordance 분포)
-> - `python scripts/create_dataset_grid.py` - 데이터셋 grid 이미지 생성
 
 ---
 
@@ -211,7 +206,7 @@ block > cube > cylinder > sphere
 
 ### Quantitative Results
 
-![Experiment Performance Comparison](experiments/report/experiments_6_10_comparison.png)
+![Experiment Performance Comparison](experiments/report/experiments/experiments_6_10_comparison.png)
 
 
 | Experiment | Configuration | Object Acc. | Target Acc. | Instruction Success |
@@ -227,7 +222,7 @@ block > cube > cylinder > sphere
 
 ### Experiment Progress Trend
 
-![Experiment Progress Trend](experiments/report/experiments_6_10_progress_trend.png)
+![Experiment Progress Trend](experiments/report/experiments/experiments_6_10_progress_trend.png)
 
 실험 6→7→8→9→10으로 진행되면서 각 메트릭의 개선 추이를 보여줍니다. Affordance Prior 추가(실험 9)에서 Target Grounding과 Instruction Success가 급격히 상승하는 것을 확인할 수 있습니다.
 
@@ -260,7 +255,7 @@ block > cube > cylinder > sphere
 
 ### Scene-wise Performance Analysis
 
-![Scene-wise Success Rate Heatmap](experiments/report/experiments_6_10_scene_heatmap.png)
+![Scene-wise Success Rate Heatmap](experiments/report/experiments/experiments_6_10_scene_heatmap.png)
 
 각 scene별로 실험 6-10의 성공률을 비교한 heatmap입니다. 특정 scene에서 실험이 어려운지, 그리고 실험별로 어떤 scene에서 성능 차이가 나는지 한눈에 파악할 수 있습니다.
 
@@ -268,7 +263,7 @@ block > cube > cylinder > sphere
 
 ### Object vs Target Accuracy Relationship
 
-![Object vs Target Accuracy Scatter](experiments/report/experiments_6_10_scatter.png)
+![Object vs Target Accuracy Scatter](experiments/report/experiments/experiments_6_10_scatter.png)
 
 Object Selection Accuracy와 Target Grounding Accuracy의 관계를 보여주는 scatter plot입니다. 마커 크기는 Instruction Success Rate를 나타냅니다. 실험 9와 10이 Target Grounding에서 큰 개선을 보이지만, Object Selection이 병목이 되어 최종 성공률이 제한되는 것을 시각적으로 확인할 수 있습니다.
 
