@@ -169,6 +169,9 @@ block > cube > cylinder > sphere
 
 ### Quantitative Results
 
+![Experiment Performance Comparison](experiments/report/experiments_6_10_comparison.png)
+
+
 | Experiment | Configuration | Object Acc. | Target Acc. | Instruction Success |
 |-----------|---------------|-------------|-------------|---------------------|
 | #6 Global Baseline | Global + Exclusion only | 26.7% | 26.7% | **6.7%** |
@@ -177,6 +180,14 @@ block > cube > cylinder > sphere
 | #9 Final (Global) | Hybrid + Affordance Prior (+ Prompt / Fusion) | 46.7% | **66.7%** | **40.0%** |
 | #10 Final (Region) | Hybrid + Affordance Prior + Region | 46.7% | **80.0%** | **40.0%** |
 
+
+---
+
+### Experiment Progress Trend
+
+![Experiment Progress Trend](experiments/report/experiments_6_10_progress_trend.png)
+
+실험 6→7→8→9→10으로 진행되면서 각 메트릭의 개선 추이를 보여줍니다. Affordance Prior 추가(실험 9)에서 Target Grounding과 Instruction Success가 급격히 상승하는 것을 확인할 수 있습니다.
 
 ---
 
@@ -192,18 +203,38 @@ block > cube > cylinder > sphere
     Object 인식 안정성에는 기여하지만 (46.7% 유지),  
     Target Grounding을 근본적으로 해결하지는 못함 (20.0% 유지)
 
-- **Affordance Prior 추가 (#9)**  
+- **Affordance Prior 추가 (#9) - 핵심 발견**  
   - Target Grounding이 **≈ 3.3×** (20.0 → 66.7%), Instruction Success가 **≈ 3×** (13.3 → 40.0%)로 상승  
   - 즉, 물리적 affordance와 역할 설계가 없이는 Target grounding 개선이 거의 일어나지 않음
+  - **이 실험이 핵심 메시지를 전달**: Affordance prior가 Target Grounding의 핵심 해결책
 
-- **Region + Affordance Prior (#10)**  
+- **Region + Affordance Prior (#10) - 최종 성능**  
   - Target Grounding이 **80.0%**까지 상승 (66.7% → 80.0%)
   - Region crop과 affordance prior의 결합이 Target 인식에 가장 효과적
-  - Instruction Success는 40.0%로 유지 (Object Acc.가 46.7%로 제한되어 있음)
+  - 하지만 Instruction Success는 40.0%로 유지 (Object Acc.가 46.7%로 제한되어 있음)
+  - Target은 개선되었지만, 최종 목표인 Instruction Success는 실험 9와 동일 → Object Selection이 병목
+
+---
+
+### Scene-wise Performance Analysis
+
+![Scene-wise Success Rate Heatmap](experiments/report/experiments_6_10_scene_heatmap.png)
+
+각 scene별로 실험 6-10의 성공률을 비교한 heatmap입니다. 특정 scene에서 실험이 어려운지, 그리고 실험별로 어떤 scene에서 성능 차이가 나는지 한눈에 파악할 수 있습니다.
+
+---
+
+### Object vs Target Accuracy Relationship
+
+![Object vs Target Accuracy Scatter](experiments/report/experiments_6_10_scatter.png)
+
+Object Selection Accuracy와 Target Grounding Accuracy의 관계를 보여주는 scatter plot입니다. 마커 크기는 Instruction Success Rate를 나타냅니다. 실험 9와 10이 Target Grounding에서 큰 개선을 보이지만, Object Selection이 병목이 되어 최종 성공률이 제한되는 것을 시각적으로 확인할 수 있습니다.
 
 ---
 
 ## 🔍 Failure Analysis: Why It Still Fails
+
+위의 시각화를 통해 확인할 수 있듯이, 실험 10에서도 Target Grounding은 80%까지 개선되었지만, 최종 Instruction Success는 40%에서 정체되어 있습니다. 이는 Object Selection Accuracy가 46.7%에서 개선되지 않았기 때문입니다.
 
 ### 1. Spatial Relation Blindness
 - CLIP은 **객체 존재 여부**에는 민감하지만  
