@@ -1,0 +1,39 @@
+{
+  "scene_id": "scene_003",
+  "objects": [
+    {
+      "color": "pink",
+      "shape": "cube",
+      "name": "pink cube",
+      "bbox": [
+        181,
+        636,
+        308,
+        757
+      ]
+    },
+    {
+      "color": "gray",
+      "shape": "cylinder",
+      "name": "gray cylinder",
+      "bbox": [
+        441,
+        593,
+        550,
+        757
+      ]
+    },
+    {
+      "color": "green",
+      "shape": "block",
+      "name": "green block",
+      "bbox": [
+        663,
+        656,
+        834,
+        757
+      ]
+    }
+  ],
+  "instruction": "Place the pink cube onto the green block."
+}

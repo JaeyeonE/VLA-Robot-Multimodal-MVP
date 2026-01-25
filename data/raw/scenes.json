@@ -1,0 +1,664 @@
+[
+  {
+    "scene_id": "scene_001",
+    "objects": [
+      {
+        "color": "red",
+        "shape": "cube",
+        "name": "red cube",
+        "bbox": [
+          178,
+          470,
+          418,
+          690
+        ]
+      },
+      {
+        "color": "blue",
+        "shape": "cylinder",
+        "name": "blue cylinder",
+        "bbox": [
+          487,
+          374,
+          609,
+          642
+        ]
+      },
+      {
+        "color": "green",
+        "shape": "sphere",
+        "name": "green sphere",
+        "bbox": [
+          650,
+          517,
+          826,
+          695
+        ]
+      }
+    ],
+    "instruction": "Place the red cube onto the blue cylinder."
+  },
+  {
+    "scene_id": "scene_002",
+    "objects": [
+      {
+        "color": "yellow",
+        "shape": "cube",
+        "name": "yellow cube",
+        "bbox": [
+          131,
+          459,
+          280,
+          599
+        ]
+      },
+      {
+        "color": "purple",
+        "shape": "cylinder",
+        "name": "purple cylinder",
+        "bbox": [
+          341,
+          432,
+          456,
+          599
+        ]
+      },
+      {
+        "color": "orange",
+        "shape": "sphere",
+        "name": "orange sphere",
+        "bbox": [
+          505,
+          444,
+          653,
+          593
+        ]
+      },
+      {
+        "color": "blue",
+        "shape": "block",
+        "name": "blue block",
+        "bbox": [
+          703,
+          483,
+          873,
+          593
+        ]
+      }
+    ],
+    "instruction": "Place the orange sphere onto the yellow cube."
+  },
+  {
+    "scene_id": "scene_003",
+    "objects": [
+      {
+        "color": "pink",
+        "shape": "cube",
+        "name": "pink cube",
+        "bbox": [
+          181,
+          636,
+          308,
+          757
+        ]
+      },
+      {
+        "color": "gray",
+        "shape": "cylinder",
+        "name": "gray cylinder",
+        "bbox": [
+          441,
+          593,
+          550,
+          757
+        ]
+      },
+      {
+        "color": "green",
+        "shape": "block",
+        "name": "green block",
+        "bbox": [
+          663,
+          656,
+          834,
+          757
+        ]
+      }
+    ],
+    "instruction": "Place the pink cube onto the green block."
+  },
+  {
+    "scene_id": "scene_004",
+    "objects": [
+      {
+        "color": "red",
+        "shape": "sphere",
+        "name": "red sphere",
+        "bbox": [
+          116,
+          585,
+          269,
+          738
+        ]
+      },
+      {
+        "color": "blue",
+        "shape": "cube",
+        "name": "blue cube",
+        "bbox": [
+          327,
+          599,
+          452,
+          740
+        ]
+      },
+      {
+        "color": "yellow",
+        "shape": "cylinder",
+        "name": "yellow cylinder",
+        "bbox": [
+          518,
+          506,
+          641,
+          740
+        ]
+      },
+      {
+        "color": "purple",
+        "shape": "block",
+        "name": "purple block",
+        "bbox": [
+          690,
+          636,
+          894,
+          736
+        ]
+      }
+    ],
+    "instruction": "Place the blue cube onto the yellow cylinder."
+  },
+  {
+    "scene_id": "scene_005",
+    "objects": [
+      {
+        "color": "orange",
+        "shape": "cube",
+        "name": "orange cube",
+        "bbox": [
+          161,
+          618,
+          341,
+          789
+        ]
+      },
+      {
+        "color": "green",
+        "shape": "cylinder",
+        "name": "green cylinder",
+        "bbox": [
+          431,
+          616,
+          574,
+          791
+        ]
+      },
+      {
+        "color": "white",
+        "shape": "sphere",
+        "name": "white sphere",
+        "bbox": [
+          670,
+          618,
+          831,
+          782
+        ]
+      }
+    ],
+    "instruction": "Place the white sphere onto the green cylinder."
+  },
+  {
+    "scene_id": "scene_006",
+    "objects": [
+      {
+        "color": "black",
+        "shape": "cube",
+        "name": "black cube",
+        "bbox": [
+          96,
+          517,
+          255,
+          684
+        ]
+      },
+      {
+        "color": "red",
+        "shape": "cylinder",
+        "name": "red cylinder",
+        "bbox": [
+          334,
+          478,
+          461,
+          685
+        ]
+      },
+      {
+        "color": "blue",
+        "shape": "sphere",
+        "name": "blue sphere",
+        "bbox": [
+          537,
+          527,
+          683,
+          676
+        ]
+      },
+      {
+        "color": "yellow",
+        "shape": "block",
+        "name": "yellow block",
+        "bbox": [
+          763,
+          483,
+          901,
+          684
+        ]
+      }
+    ],
+    "instruction": "Place the blue sphere onto the yellow block."
+  },
+  {
+    "scene_id": "scene_007",
+    "objects": [
+      {
+        "color": "green",
+        "shape": "cube",
+        "name": "green cube",
+        "bbox": [
+          140,
+          503,
+          335,
+          668
+        ]
+      },
+      {
+        "color": "orange",
+        "shape": "cylinder",
+        "name": "orange cylinder",
+        "bbox": [
+          449,
+          430,
+          582,
+          647
+        ]
+      },
+      {
+        "color": "purple",
+        "shape": "sphere",
+        "name": "purple sphere",
+        "bbox": [
+          697,
+          470,
+          852,
+          626
+        ]
+      }
+    ],
+    "instruction": "Place the green cube onto the orange cylinder."
+  },
+  {
+    "scene_id": "scene_008",
+    "objects": [
+      {
+        "color": "blue",
+        "shape": "cube",
+        "name": "blue cube",
+        "bbox": [
+          137,
+          539,
+          252,
+          650
+        ]
+      },
+      {
+        "color": "pink",
+        "shape": "cylinder",
+        "name": "pink cylinder",
+        "bbox": [
+          347,
+          500,
+          440,
+          651
+        ]
+      },
+      {
+        "color": "gray",
+        "shape": "sphere",
+        "name": "gray sphere",
+        "bbox": [
+          518,
+          508,
+          656,
+          648
+        ]
+      },
+      {
+        "color": "red",
+        "shape": "block",
+        "name": "red block",
+        "bbox": [
+          712,
+          558,
+          874,
+          649
+        ]
+      }
+    ],
+    "instruction": "Place the gray sphere onto the red block."
+  },
+  {
+    "scene_id": "scene_009",
+    "objects": [
+      {
+        "color": "yellow",
+        "shape": "sphere",
+        "name": "yellow sphere",
+        "bbox": [
+          703,
+          465,
+          857,
+          620
+        ]
+      },
+      {
+        "color": "blue",
+        "shape": "cylinder",
+        "name": "blue cylinder",
+        "bbox": [
+          466,
+          426,
+          573,
+          624
+        ]
+      },
+      {
+        "color": "green",
+        "shape": "block",
+        "name": "green block",
+        "bbox": [
+          133,
+          516,
+          344,
+          619
+        ]
+      }
+    ],
+    "instruction": "Place the yellow sphere onto the blue cylinder."
+  },
+  {
+    "scene_id": "scene_010",
+    "objects": [
+      {
+        "color": "purple",
+        "shape": "cube",
+        "name": "purple cube",
+        "bbox": [
+          72,
+          571,
+          204,
+          703
+        ]
+      },
+      {
+        "color": "orange",
+        "shape": "block",
+        "name": "orange block",
+        "bbox": [
+          279,
+          598,
+          490,
+          701
+        ]
+      },
+      {
+        "color": "white",
+        "shape": "cylinder",
+        "name": "white cylinder",
+        "bbox": [
+          563,
+          444,
+          701,
+          704
+        ]
+      },
+      {
+        "color": "red",
+        "shape": "sphere",
+        "name": "red sphere",
+        "bbox": [
+          781,
+          546,
+          937,
+          702
+        ]
+      }
+    ],
+    "instruction": "Place the purple cube onto the orange block."
+  },
+  {
+    "scene_id": "scene_011",
+    "objects": [
+      {
+        "color": "blue",
+        "shape": "block",
+        "name": "blue block",
+        "bbox": [
+          128,
+          618,
+          330,
+          730
+        ]
+      },
+      {
+        "color": "green",
+        "shape": "sphere",
+        "name": "green sphere",
+        "bbox": [
+          441,
+          588,
+          582,
+          730
+        ]
+      },
+      {
+        "color": "pink",
+        "shape": "cube",
+        "name": "pink cube",
+        "bbox": [
+          698,
+          599,
+          842,
+          733
+        ]
+      }
+    ],
+    "instruction": "Place the pink cube onto the blue block."
+  },
+  {
+    "scene_id": "scene_012",
+    "objects": [
+      {
+        "color": "gray",
+        "shape": "cube",
+        "name": "gray cube",
+        "bbox": [
+          165,
+          531,
+          304,
+          659
+        ]
+      },
+      {
+        "color": "yellow",
+        "shape": "block",
+        "name": "yellow block",
+        "bbox": [
+          341,
+          567,
+          495,
+          658
+        ]
+      },
+      {
+        "color": "orange",
+        "shape": "sphere",
+        "name": "orange sphere",
+        "bbox": [
+          538,
+          521,
+          673,
+          657
+        ]
+      },
+      {
+        "color": "blue",
+        "shape": "cylinder",
+        "name": "blue cylinder",
+        "bbox": [
+          727,
+          519,
+          815,
+          659
+        ]
+      }
+    ],
+    "instruction": "Place the gray cube onto the yellow block."
+  },
+  {
+    "scene_id": "scene_013",
+    "objects": [
+      {
+        "color": "red",
+        "shape": "block",
+        "name": "red block",
+        "bbox": [
+          167,
+          628,
+          363,
+          715
+        ]
+      },
+      {
+        "color": "white",
+        "shape": "cube",
+        "name": "white cube",
+        "bbox": [
+          457,
+          575,
+          582,
+          717
+        ]
+      },
+      {
+        "color": "green",
+        "shape": "cylinder",
+        "name": "green cylinder",
+        "bbox": [
+          688,
+          561,
+          807,
+          718
+        ]
+      }
+    ],
+    "instruction": "Place the white cube onto the red block."
+  },
+  {
+    "scene_id": "scene_014",
+    "objects": [
+      {
+        "color": "blue",
+        "shape": "sphere",
+        "name": "blue sphere",
+        "bbox": [
+          107,
+          550,
+          226,
+          668
+        ]
+      },
+      {
+        "color": "purple",
+        "shape": "block",
+        "name": "purple block",
+        "bbox": [
+          310,
+          591,
+          459,
+          669
+        ]
+      },
+      {
+        "color": "yellow",
+        "shape": "cube",
+        "name": "yellow cube",
+        "bbox": [
+          565,
+          550,
+          684,
+          669
+        ]
+      },
+      {
+        "color": "green",
+        "shape": "cylinder",
+        "name": "green cylinder",
+        "bbox": [
+          800,
+          494,
+          890,
+          669
+        ]
+      }
+    ],
+    "instruction": "Place the yellow cube onto the purple block."
+  },
+  {
+    "scene_id": "scene_015",
+    "objects": [
+      {
+        "color": "orange",
+        "shape": "block",
+        "name": "orange block",
+        "bbox": [
+          125,
+          509,
+          281,
+          764
+        ]
+      },
+      {
+        "color": "gray",
+        "shape": "cylinder",
+        "name": "gray cylinder",
+        "bbox": [
+          434,
+          509,
+          567,
+          764
+        ]
+      },
+      {
+        "color": "pink",
+        "shape": "sphere",
+        "name": "pink sphere",
+        "bbox": [
+          690,
+          563,
+          889,
+          762
+        ]
+      }
+    ],
+    "instruction": "Place the pink sphere onto the orange block."
+  }
+]

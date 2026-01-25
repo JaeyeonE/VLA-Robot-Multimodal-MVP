@@ -1,0 +1,39 @@
+{
+  "scene_id": "scene_009",
+  "objects": [
+    {
+      "color": "yellow",
+      "shape": "sphere",
+      "name": "yellow sphere",
+      "bbox": [
+        703,
+        465,
+        857,
+        620
+      ]
+    },
+    {
+      "color": "blue",
+      "shape": "cylinder",
+      "name": "blue cylinder",
+      "bbox": [
+        466,
+        426,
+        573,
+        624
+      ]
+    },
+    {
+      "color": "green",
+      "shape": "block",
+      "name": "green block",
+      "bbox": [
+        133,
+        516,
+        344,
+        619
+      ]
+    }
+  ],
+  "instruction": "Place the yellow sphere onto the blue cylinder."
+}

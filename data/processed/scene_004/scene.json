@@ -1,0 +1,50 @@
+{
+  "scene_id": "scene_004",
+  "objects": [
+    {
+      "color": "red",
+      "shape": "sphere",
+      "name": "red sphere",
+      "bbox": [
+        116,
+        585,
+        269,
+        738
+      ]
+    },
+    {
+      "color": "blue",
+      "shape": "cube",
+      "name": "blue cube",
+      "bbox": [
+        327,
+        599,
+        452,
+        740
+      ]
+    },
+    {
+      "color": "yellow",
+      "shape": "cylinder",
+      "name": "yellow cylinder",
+      "bbox": [
+        518,
+        506,
+        641,
+        740
+      ]
+    },
+    {
+      "color": "purple",
+      "shape": "block",
+      "name": "purple block",
+      "bbox": [
+        690,
+        636,
+        894,
+        736
+      ]
+    }
+  ],
+  "instruction": "Place the blue cube onto the yellow cylinder."
+}

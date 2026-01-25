@@ -1,0 +1,39 @@
+{
+  "scene_id": "scene_007",
+  "objects": [
+    {
+      "color": "green",
+      "shape": "cube",
+      "name": "green cube",
+      "bbox": [
+        140,
+        503,
+        335,
+        668
+      ]
+    },
+    {
+      "color": "orange",
+      "shape": "cylinder",
+      "name": "orange cylinder",
+      "bbox": [
+        449,
+        430,
+        582,
+        647
+      ]
+    },
+    {
+      "color": "purple",
+      "shape": "sphere",
+      "name": "purple sphere",
+      "bbox": [
+        697,
+        470,
+        852,
+        626
+      ]
+    }
+  ],
+  "instruction": "Place the green cube onto the orange cylinder."
+}

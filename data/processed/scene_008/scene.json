@@ -1,0 +1,50 @@
+{
+  "scene_id": "scene_008",
+  "objects": [
+    {
+      "color": "blue",
+      "shape": "cube",
+      "name": "blue cube",
+      "bbox": [
+        137,
+        539,
+        252,
+        650
+      ]
+    },
+    {
+      "color": "pink",
+      "shape": "cylinder",
+      "name": "pink cylinder",
+      "bbox": [
+        347,
+        500,
+        440,
+        651
+      ]
+    },
+    {
+      "color": "gray",
+      "shape": "sphere",
+      "name": "gray sphere",
+      "bbox": [
+        518,
+        508,
+        656,
+        648
+      ]
+    },
+    {
+      "color": "red",
+      "shape": "block",
+      "name": "red block",
+      "bbox": [
+        712,
+        558,
+        874,
+        649
+      ]
+    }
+  ],
+  "instruction": "Place the gray sphere onto the red block."
+}

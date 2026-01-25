@@ -1,0 +1,39 @@
+{
+  "scene_id": "scene_015",
+  "objects": [
+    {
+      "color": "orange",
+      "shape": "block",
+      "name": "orange block",
+      "bbox": [
+        125,
+        509,
+        281,
+        764
+      ]
+    },
+    {
+      "color": "gray",
+      "shape": "cylinder",
+      "name": "gray cylinder",
+      "bbox": [
+        434,
+        509,
+        567,
+        764
+      ]
+    },
+    {
+      "color": "pink",
+      "shape": "sphere",
+      "name": "pink sphere",
+      "bbox": [
+        690,
+        563,
+        889,
+        762
+      ]
+    }
+  ],
+  "instruction": "Place the pink sphere onto the orange block."
+}

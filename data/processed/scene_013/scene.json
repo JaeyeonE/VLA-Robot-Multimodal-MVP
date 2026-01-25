@@ -1,0 +1,39 @@
+{
+  "scene_id": "scene_013",
+  "objects": [
+    {
+      "color": "red",
+      "shape": "block",
+      "name": "red block",
+      "bbox": [
+        167,
+        628,
+        363,
+        715
+      ]
+    },
+    {
+      "color": "white",
+      "shape": "cube",
+      "name": "white cube",
+      "bbox": [
+        457,
+        575,
+        582,
+        717
+      ]
+    },
+    {
+      "color": "green",
+      "shape": "cylinder",
+      "name": "green cylinder",
+      "bbox": [
+        688,
+        561,
+        807,
+        718
+      ]
+    }
+  ],
+  "instruction": "Place the white cube onto the red block."
+}

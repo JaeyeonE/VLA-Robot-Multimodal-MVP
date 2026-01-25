@@ -1,0 +1,14 @@
+{
+  "scene_id": "scene_011",
+  "objects": [
+    "blue block",
+    "green sphere",
+    "pink cube"
+  ],
+  "instruction": "Place the pink cube onto the blue block.",
+  "action": {
+    "type": "place",
+    "object": "pink cube",
+    "target": "blue block"
+  }
+}

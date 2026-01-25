@@ -1,0 +1,14 @@
+{
+  "scene_id": "scene_015",
+  "objects": [
+    "orange block",
+    "gray cylinder",
+    "pink sphere"
+  ],
+  "instruction": "Place the pink sphere onto the orange block.",
+  "action": {
+    "type": "place",
+    "object": "pink sphere",
+    "target": "orange block"
+  }
+}
