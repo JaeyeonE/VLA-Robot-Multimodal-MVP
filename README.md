@@ -1,6 +1,10 @@
 # VLA Grounding MVP: CLIP based Spatial Reasoning (Experiments 6-10)
 **Vision–Language–Action 로봇 시스템을 위한 Grounding 실험 (Zero-shot, CLIP 기반)**
 
+### 발표 자료
+
+https://jaeyeone.github.io/VLA-Grounding-MVP-Presentation/
+
 ---
 
 ## 목차
